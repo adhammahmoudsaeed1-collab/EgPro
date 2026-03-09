@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG PRO - Python</title>
+<style>
+body{font-family:Arial, sans-serif;background:#0f172a;color:white;margin:0;padding:0;}
+header{background:#020617;padding:10px;text-align:center;border-bottom:1px solid #1e293b;}
+.site-name{font-size:28px;font-weight:bold;color:#38bdf8;}
+main{padding:30px;max-width:1000px;margin:auto;}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 10px 20px rgba(0,0,0,0.4);}
+pre{background:#1e293b;padding:15px;border-radius:10px;overflow-x:auto;color:#38bdf8;}
+h2{color:#38bdf8;}
+button{background:#334155;color:white;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;margin:5px;}
+button:hover{background:#38bdf8;color:black;}
+.game-container{background:#1e293b;padding:20px;border-radius:12px;margin-top:15px;}
+</style>
+</head>
+<body>
+<header>
+<div class="site-name">EG PRO - Python</div>
+</header>
+
+<main>
+
+<div class="card">
+<h2>مقدمة طويلة عن Python</h2>
+<p>Python هي لغة برمجة سهلة التعلم وقوية، تُستخدم في تطوير الويب، الألعاب، الذكاء الاصطناعي، تحليل البيانات، وأتمتة المهام. هذه الصفحة تحتوي على شرح تفصيلي لكل الأكواد مع أمثلة عملية ولعبة تعليمية لتثبيت المهارات.</p>
+</div>
+
+<div class="card">
+<h2>أمثلة عملية</h2>
+<p>مثال 1: طباعة نص:</p>
+<pre>
+print("مرحباً بكم في EG PRO")
+</pre>
+
+<p>مثال 2: جمع أعداد:</p>
+<pre>
+a = 5
+b = 10
+print(a + b)  # الناتج: 15
+</pre>
+
+<p>مثال 3: استخدام شرط:</p>
+<pre>
+num = 8
+if num > 10:
+    print("الرقم أكبر من 10")
+else:
+    print("الرقم 10 أو أقل")
+</pre>
+</div>
+
+<div class="card">
+<h2>لعبة تعليمية تفاعلية Python</h2>
+<p>اختر الكود الصحيح لتنفيذ المهمة المطلوبة:</p>
+<div class="game-container">
+<p id="game-question"></p>
+<div id="game-buttons"></div>
+<p id="game-result" style="margin-top:10px;"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>نصائح للمبتدئين</h2>
+<ul>
+<li>ابدأ بالأساسيات: المتغيرات، الشروط، الحلقات، والدوال.</li>
+<li>جرب الأكواد مباشرة في المحرر أو الـ IDE لتفهم تأثيرها.</li>
+<li>انشئ مشاريع صغيرة مثل آلة حاسبة أو لعبة بسيطة لتطبيق ما تعلمته.</li>
+<li>راجع الأكواد أكثر من مرة حتى تحفظها.</li>
+</ul>
+</div>
+
+</main>
+
+<footer style="text-align:center; padding:30px; border-top:1px solid #1e293b;">
+&copy; 2026 EG PRO. جميع الحقوق محفوظة | All Rights Reserved
+</footer>
+
+<script>
+// أسئلة اللعبة Python
+const questions = [
+  {
+    question: "أي كود يطبع نصاً على الشاشة؟",
+    options: [
+      {text:"print('مرحباً')", correct:true},
+      {text:"echo('مرحباً')", correct:false},
+      {text:"console.log('مرحباً')", correct:false}
+    ]
+  },
+  {
+    question: "أي كود يجمع رقمين ويطبع الناتج؟",
+    options: [
+      {text:"a=5; b=10; print(a+b)", correct:true},
+      {text:"print(5+10);", correct:true},
+      {text:"sum(a,b)", correct:false}
+    ]
+  },
+  {
+    question: "أي كود يتحقق إذا كان الرقم أكبر من 10؟",
+    options: [
+      {text:"if num>10:\n  print('أكبر')\nelse:\n  print('أقل أو يساوي')", correct:true},
+      {text:"if(num>10) { print('أكبر'); }", correct:false},
+      {text:"num > 10 ? print('أكبر') : print('أقل');", correct:false}
+    ]
+  }
+];
+
+let currentQuestion = 0;
+
+function showQuestion(){
+  const q = questions[currentQuestion];
+  const qElem = document.getElementById('game-question');
+  const btnContainer = document.getElementById('game-buttons');
+  const result = document.getElementById('game-result');
+  qElem.textContent = q.question;
+  btnContainer.innerHTML = "";
+  result.textContent = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerHTML = opt.text;
+    btn.onclick = () => checkAnswer(opt.correct);
+    btnContainer.appendChild(btn);
+  });
+}
+
+function checkAnswer(isCorrect){
+  const result = document.getElementById('game-result');
+  if(isCorrect){
+    result.textContent = "صحيح ✅";
+    result.style.color = "#38bdf8";
+  }else{
+    result.textContent = "خطأ ❌ حاول مرة أخرى";
+    result.style.color = "red";
+  }
+
+  setTimeout(()=>{
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    showQuestion();
+  }, 2000);
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>

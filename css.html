@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG PRO - CSS</title>
+<style>
+body{font-family:Arial, sans-serif;background:#0f172a;color:white;margin:0;padding:0;}
+header{background:#020617;padding:10px;text-align:center;border-bottom:1px solid #1e293b;}
+.site-name{font-size:28px;font-weight:bold;color:#38bdf8;}
+main{padding:30px;max-width:1000px;margin:auto;}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 10px 20px rgba(0,0,0,0.4);}
+pre{background:#1e293b;padding:15px;border-radius:10px;overflow-x:auto;color:#38bdf8;}
+h2{color:#38bdf8;}
+button{background:#334155;color:white;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;margin:5px;}
+button:hover{background:#38bdf8;color:black;}
+.game-container{background:#1e293b;padding:20px;border-radius:12px;margin-top:15px;}
+</style>
+</head>
+<body>
+<header>
+<div class="site-name">EG PRO - CSS</div>
+</header>
+
+<main>
+
+<div class="card">
+<h2>مقدمة طويلة عن CSS</h2>
+<p>CSS هي لغة تصميم الصفحات وتنسيقها. باستخدام CSS تستطيع التحكم في الألوان، الخطوط، المسافات، ترتيب العناصر، تأثيرات الحركة، والعديد من الميزات. هذه الصفحة تحتوي على كل الأكواد مع شرح تفصيلي لتعليمك خطوة خطوة.</p>
+</div>
+
+<div class="card">
+<h2>أمثلة عملية</h2>
+<p>مثال 1: تغيير لون النص:</p>
+<pre>
+p {
+  color: blue;
+}
+</pre>
+
+<p>مثال 2: تغيير خلفية الصفحة:</p>
+<pre>
+body {
+  background-color: #0f172a;
+}
+</pre>
+
+<p>مثال 3: تصميم زر مع تأثير hover:</p>
+<pre>
+button {
+  background-color: #334155;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #38bdf8;
+  color: black;
+}
+</pre>
+</div>
+
+<div class="card">
+<h2>لعبة تعليمية تفاعلية CSS</h2>
+<p>اختر الكود الصحيح لتطبيق التأثير المطلوب:</p>
+<div class="game-container">
+<p id="game-question"></p>
+<div id="game-buttons"></div>
+<p id="game-result" style="margin-top:10px;"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>نصائح للمبتدئين</h2>
+<ul>
+<li>ابدأ بتعلم الأساسيات: الألوان، الخطوط، الخلفيات، والمسافات.</li>
+<li>جرب الأكواد مباشرة في المتصفح لتفهم التأثيرات.</li>
+<li>انشئ مشروع صغير: صفحة شخصية أو نموذج لصفحة ويب لتطبيق ما تعلمته.</li>
+<li>راجع الأكواد أكثر من مرة حتى تحفظها.</li>
+</ul>
+</div>
+
+</main>
+
+<footer style="text-align:center; padding:30px; border-top:1px solid #1e293b;">
+&copy; 2026 EG PRO. جميع الحقوق محفوظة | All Rights Reserved
+</footer>
+
+<script>
+// أسئلة اللعبة CSS
+const questions = [
+  {
+    question: "أي كود يغير لون النص داخل فقرة إلى أحمر؟",
+    options: [
+      {text:"p {color:red;}", correct:true},
+      {text:"body {background:blue;}", correct:false},
+      {text:"h1 {font-size:20px;}", correct:false}
+    ]
+  },
+  {
+    question: "أي كود يغير خلفية الصفحة للون أسود؟",
+    options: [
+      {text:"body {background-color:#000;}", correct:true},
+      {text:"p {color:blue;}", correct:false},
+      {text:"button {border-radius:8px;}", correct:false}
+    ]
+  },
+  {
+    question: "أي كود يضيف تأثير hover على الزر؟",
+    options: [
+      {text:"button:hover {background-color:#38bdf8;}", correct:true},
+      {text:"p {font-size:16px;}", correct:false},
+      {text:"div {display:flex;}", correct:false}
+    ]
+  }
+];
+
+let currentQuestion = 0;
+
+function showQuestion(){
+  const q = questions[currentQuestion];
+  const qElem = document.getElementById('game-question');
+  const btnContainer = document.getElementById('game-buttons');
+  const result = document.getElementById('game-result');
+  qElem.textContent = q.question;
+  btnContainer.innerHTML = "";
+  result.textContent = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerHTML = opt.text;
+    btn.onclick = () => checkAnswer(opt.correct);
+    btnContainer.appendChild(btn);
+  });
+}
+
+function checkAnswer(isCorrect){
+  const result = document.getElementById('game-result');
+  if(isCorrect){
+    result.textContent = "صحيح ✅";
+    result.style.color = "#38bdf8";
+  }else{
+    result.textContent = "خطأ ❌ حاول مرة أخرى";
+    result.style.color = "red";
+  }
+
+  setTimeout(()=>{
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    showQuestion();
+  }, 2000);
+}
+
+// بدء اللعبة
+showQuestion();
+</script>
+
+</body>
+</html>

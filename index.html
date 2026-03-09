@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG PRO</title>
+
+<!-- رابط Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin:0;
+    font-family: system-ui,Segoe UI,Roboto;
+    background:#020617;
+    color:#e2e8f0;
+}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#020617;
+    border-bottom:1px solid #1e293b;
+    padding:20px;
+    text-align:center;
+}
+
+.site-name {
+    font-size:34px;
+    font-weight:700;
+    letter-spacing:4px;
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+ /* النص المتحرك – يظهر عنصر واحد في كل مرة */
+.contact-bar{
+  margin-top:8px;
+  height:28px; /* ارتفاع مناسب للنص */
+  overflow:hidden;
+  position:relative;
+  font-size:16px;
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+.contact-item{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  opacity:0;
+  animation:rotateContacts 16s infinite;
+}
+
+.contact-item:nth-child(1){ animation-delay:0s; }
+.contact-item:nth-child(2){ animation-delay:4s; }
+.contact-item:nth-child(3){ animation-delay:8s; }
+.contact-item:nth-child(4){ animation-delay:12s; }
+
+@keyframes rotateContacts{
+  0% {opacity:0; transform:translateY(30px);}
+  6% {opacity:1; transform:translateY(0);}   /* يبدأ بالظهور */
+  24% {opacity:1; transform:translateY(0);}  /* يبقى ظاهر */
+  30% {opacity:0; transform:translateY(-30px);} /* يختفي */
+  100% {opacity:0; transform:translateY(-30px);} /* يبقى مخفي حتى العنصر التالي */
+}
+/* contact icons below the logo */
+.contact-buttons {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:10px;
+}
+
+.contact-buttons a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#1e293b;
+    color:white;
+    font-size:22px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.contact-buttons a:hover {
+    transform:scale(1.2);
+    background:#38bdf8;
+    color:black;
+}
+
+.whatsapp { background:#25D366; }
+.instagram { background:#E1306C; }
+.telegram { background:#229ED9; }
+.email { background:#f43f5e; }
+
+main {
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.languages {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+
+.lang-btn {
+    text-decoration:none;
+    background:#1e293b;
+    padding:30px 20px;
+    border-radius:14px;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    transition:0.3s;
+    display:block;
+}
+
+.lang-btn:hover {
+    background:#38bdf8;
+    color:black;
+    transform:translateY(-5px);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="site-name">EG PRO</div>
+
+<div class="contact-bar">
+<div class="contact-item">WhatsApp: +201211773023</div>
+<div class="contact-item">Telegram: @egpro0</div>
+<div class="contact-item">Email: egpro0011@email.com</div>
+<div class="contact-item">Instagram: @egpro3</div>
+</div>
+
+    <!-- contact buttons with real icons -->
+    <div class="contact-buttons">
+        <a class="whatsapp" href="https://wa.me/201211773023" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a class="instagram" href="https://www.instagram.com/egpro3?igsh=MWhiOXBwNmljeHoxMQ==" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a class="telegram" href="https://t.me/egpro0" target="_blank" title="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        <a class="email" href="mailto:egpro0011@email.com" title="Email">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</header>
+
+<main>
+    <h2>اختر لغة البرمجة</h2>
+    <div class="languages">
+        <a class="lang-btn" href="css.html">CSS</a>
+        <a class="lang-btn" href="html.html">HTML</a>
+        <a class="lang-btn" href="javascript.html">JavaScript</a>
+        <a class="lang-btn" href="python.html">Python</a>
+    </div>
+    <footer style="text-align:center; padding:30px; border-top:1px solid #1e293b;">
+&copy; 2026 EG PRO. جميع الحقوق محفوظة | All Rights Reserved
+<br>
+تم تصميم وتطوير هذا الموقع بواسطة EG PRO
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG PRO - HTML</title>
+<style>
+body{font-family:Arial, sans-serif;background:#0f172a;color:white;margin:0;padding:0;}
+header{background:#020617;padding:10px;text-align:center;border-bottom:1px solid #1e293b;}
+.site-name{font-size:28px;font-weight:bold;color:#38bdf8;}
+main{padding:30px;max-width:1000px;margin:auto;}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 10px 20px rgba(0,0,0,0.4);}
+pre{background:#1e293b;padding:15px;border-radius:10px;overflow-x:auto;color:#38bdf8;}
+h2{color:#38bdf8;}
+button{background:#334155;color:white;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;margin:5px;}
+button:hover{background:#38bdf8;color:black;}
+.game-container{background:#1e293b;padding:20px;border-radius:12px;margin-top:15px;}
+</style>
+</head>
+<body>
+<header>
+<div class="site-name">EG PRO - HTML</div>
+</header>
+
+<main>
+
+<div class="card">
+<h2>مقدمة طويلة عن HTML</h2>
+<p>HTML هي لغة هيكلية لإنشاء صفحات الويب. باستخدام HTML، يمكنك إضافة نصوص، روابط، صور، جداول، نماذج، وعناصر تفاعلية. هذه الصفحة مليئة بالأمثلة التفصيلية لتتعلم كيفية استخدام HTML خطوة خطوة.</p>
+</div>
+
+<div class="card">
+<h2>أمثلة عملية</h2>
+<p>مثال على عنوان وفقرة:</p>
+<pre>
+&lt;h1&gt;مرحبا بكم&lt;/h1&gt;
+&lt;p&gt;هذه فقرة توضح أساسيات HTML.&lt;/p&gt;
+</pre>
+<p>مثال على رابط وصورة:</p>
+<pre>
+&lt;a href="https://egpro.com"&gt;زر الموقع&lt;/a&gt;
+&lt;img src="https://via.placeholder.com/150" alt="صورة تجريبية"&gt;
+</pre>
+</div>
+
+<div class="card">
+<h2>لعبة تعليمية تفاعلية</h2>
+<p>اختبر مهاراتك الآن، كل مرة يظهر سؤال جديد مرتبط بالكود أو المهارة!</p>
+<div class="game-container">
+<p id="game-question"></p>
+<div id="game-buttons"></div>
+<p id="game-result" style="margin-top:10px;"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>نصائح للمبتدئين</h2>
+<ul>
+<li>ابدأ بالأكواد البسيطة ثم انتقل للمعقدة.</li>
+<li>جرب الأكواد مباشرة في المتصفح لتفهم تأثيرها.</li>
+<li>انشئ مشروعًا صغيرًا: صفحة شخصية أو نموذج موقع لتطبيق ما تعلمته.</li>
+<li>راجع الأكواد أكثر من مرة حتى تحفظها.</li>
+</ul>
+</div>
+
+</main>
+
+<footer style="text-align:center; padding:30px; border-top:1px solid #1e293b;">
+&copy; 2026 EG PRO. جميع الحقوق محفوظة | All Rights Reserved
+</footer>
+
+<script>
+// أسئلة اللعبة
+const questions = [
+  {
+    question: "أي كود ينشئ رابط يؤدي إلى موقع EG PRO؟",
+    options: [
+      {text:"<img src='egpro.png'>", correct:false},
+      {text:"<a href='https://egpro.com'>زر</a>", correct:true},
+      {text:"<p>نص</p>", correct:false}
+    ]
+  },
+  {
+    question: "أي كود يغير لون النص إلى أحمر؟",
+    options: [
+      {text:"p {color:red;}", correct:true},
+      {text:"body {background:blue;}", correct:false},
+      {text:"h1 {font-size:20px;}", correct:false}
+    ]
+  },
+  {
+    question: "أي كود ينشئ زر؟",
+    options: [
+      {text:"<button>اضغط هنا</button>", correct:true},
+      {text:"<div>اضغط هنا</div>", correct:false},
+      {text:"<a href='#'>رابط</a>", correct:false}
+    ]
+  }
+];
+
+let currentQuestion = 0;
+
+// عرض السؤال
+function showQuestion(){
+  const q = questions[currentQuestion];
+  const qElem = document.getElementById('game-question');
+  const btnContainer = document.getElementById('game-buttons');
+  const result = document.getElementById('game-result');
+  qElem.textContent = q.question;
+  btnContainer.innerHTML = "";
+  result.textContent = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerHTML = opt.text;
+    btn.onclick = () => checkAnswer(opt.correct);
+    btnContainer.appendChild(btn);
+  });
+}
+
+// التحقق من الإجابة
+function checkAnswer(isCorrect){
+  const result = document.getElementById('game-result');
+  if(isCorrect){
+    result.textContent = "صحيح ✅";
+    result.style.color = "#38bdf8";
+  }else{
+    result.textContent = "خطأ ❌ حاول مرة أخرى";
+    result.style.color = "red";
+  }
+
+  // بعد ثانيتين يظهر السؤال التالي
+  setTimeout(()=>{
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    showQuestion();
+  }, 2000);
+}
+
+// بدء اللعبة
+showQuestion();
+</script>
+
+</body>
+</html>
